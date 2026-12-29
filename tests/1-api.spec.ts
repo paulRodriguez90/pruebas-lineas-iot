@@ -1,30 +1,5 @@
 import { test, expect } from '@playwright/test';
-
-type Estado = 'INACTIVA' | 'EN_PROCESO' | 'ACTIVA' | 'SUSPENDIDA';
-
-interface Sesion {
-  token: string;
-}
-
-interface Linea {
-  // El contrato no define el tipo de id: se admiten ambos.
-  id: string | number;
-  iccid: string;
-  pais: 'AR' | 'CL' | 'PE';
-  plan: 'BASICO' | 'PLUS';
-  estado: Estado;
-}
-
-interface RespuestaError {
-  error: string;
-}
-
-// El ICCID no se puede repetir: se genera uno por ejecución para que el test sea re-ejecutable.
-// 19 dígitos: prefijo 89 + marca de tiempo (13) + sufijo aleatorio (4).
-function generarIccid(): string {
-  const sufijo = Math.floor(Math.random() * 10_000).toString().padStart(4, '0');
-  return `89${Date.now()}${sufijo}`;
-}
+import { generarIccid, type Linea, type RespuestaError, type Sesion } from './apoyo/api';
 
 // El nombre original era "alta y activación de una línea". Se amplió porque el test
 // también cubre la baja y la verificación posterior (404).
