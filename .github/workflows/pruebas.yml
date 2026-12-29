@@ -1,0 +1,25 @@
+name: Pruebas
+
+on: push
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run tipos
+      - run: npx playwright test
+      # El reporte se publica también cuando hay tests en rojo.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: reporte-playwright
+          path: playwright-report/
+          retention-days: 30
