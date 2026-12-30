@@ -24,7 +24,7 @@ async function verificarSoloArgentina(page: Page): Promise<void> {
     .toEqual(['AR']);
 }
 
-//test con url sana
+// El test original pasaba siempre: no comprobaba que las líneas fueran de Argentina.
 test('filtra las líneas de Argentina', async ({ page }) => {
   await page.goto('/');
   await ingresar(page);
